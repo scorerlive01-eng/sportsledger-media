@@ -49,6 +49,27 @@ Audience: Indian sports fans who like business and numbers. Global comparisons w
 - 3–5 hashtags (Instagram's limit is 5 per post), always ending with #TheSportsLedger. Max 2,200 characters.
 - Alt text: one plain sentence describing the chart and its numbers.
 
+## Images
+- Use images where they lift a post (e.g. "most expensive IPL buys"): a strong cover or background, then the numbers.
+- Allowed sources:
+  1. Free-licence stock photos of the sport, not of people: stadiums, pitch, ball, bat, distant crowds
+     (e.g. Unsplash, Pexels; check each licence allows commercial use).
+  2. AI-generated scenes (Higgsfield): auction paddles, gavels, rupee notes on a pitch, empty stadiums at dusk.
+     Never a real player's face or likeness, never team or league logos.
+- Never download or use photos of real people (players, owners, officials) from the web, whatever the site or
+  licence, and never team/league photos from official websites.
+- Darken or overlay photos (e.g. navy at 55–70% opacity) so the text stays readable; keep the house colours.
+
+## Player cards
+- Trading-card style, one player per card: name, price, team colours (no logo), role, the key stat.
+- Every card has a photo slot. By default it shows the no-photo design (player initials on a team-colour block).
+- A player photo is used ONLY if Gaurav sends it himself in the draft chat, with its credit and licence
+  (e.g. from Wikimedia Commons, "Photo: <name>, CC BY-SA 4.0"). Place it, print the credit line on the card
+  (JetBrains Mono, 18–20 px, bottom of the photo), and show the updated card before posting.
+- With the draft, list each player with a Wikimedia Commons search link so he can pick photos quickly:
+  https://commons.wikimedia.org/w/index.php?search=<Player+Name>&title=Special:MediaSearch&type=image
+- A missing photo never holds up a post: the card goes out in the no-photo design.
+
 ## Pillars
 - Money Monday: how leagues, clubs and athletes make money.
 - Stat Card (Wed): one striking number, single image.
