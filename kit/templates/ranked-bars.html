@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<!-- RANKED BARS (up to 8 rows). PLACEHOLDER CONTENT: replace every label, value and the source.
+     Edit only the DATA array below; bar widths are computed from the values (longest = 100%).
+     #1 is amber, the rest grey. Keep labels short (≤ 18 characters). Units go in PREFIX / SUFFIX. -->
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px; background: #0E1726; color: #F3F0E8; font-family: Inter, sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid #26344D; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #9AA6B8">
+<span>THE SPORTS LEDGER</span><span>04 / 07</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #F5B642">THE RANKING</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.03em">Headline that states the finding in one line</p>
+</div>
+<div id="bars" role="img" aria-label="Ranked bar chart" style="display: flex; flex-direction: column; gap: 26px"></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #9AA6B8">
+<span>@thesportsledger_official</span><span>Source: [short source, year]</span>
+</div>
+</div>
+<script>
+const PREFIX = "₹", SUFFIX = " cr";  // value shown as PREFIX + number + SUFFIX
+const DATA = [                    // [label, value], any order; sorted high to low below
+  ["Item A", 100], ["Item B", 82], ["Item C", 64], ["Item D", 51],
+  ["Item E", 40], ["Item F", 33], ["Item G", 25], ["Item H", 18],
+];
+const rows = DATA.slice().sort((a, b) => b[1] - a[1]).slice(0, 8);
+const max = rows[0][1], host = document.getElementById("bars");
+rows.forEach(([label, v], i) => {
+  const top = i === 0, pct = (v / max) * 100;
+  host.insertAdjacentHTML("beforeend", `
+  <div style="display:flex;align-items:center;gap:24px">
+    <span style="width:44px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:22px;color:#9AA6B8">${String(i+1).padStart(2,"0")}</span>
+    <span style="width:250px;flex-shrink:0;font-size:30px;font-weight:${top?600:500};color:${top?"#F3F0E8":"#B7C0CE"}">${label}</span>
+    <div style="flex-grow:1;display:flex;align-items:center;gap:16px">
+      <div style="width:${pct*0.72}%;height:44px;border-radius:8px;background:${top?"#F5B642":"#5A6880"}"></div>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;white-space:nowrap;color:${top?"#F5B642":"#F3F0E8"}">${PREFIX}${v.toLocaleString("en-IN")}${SUFFIX}</span>
+    </div>
+  </div>`);
+});
+host.setAttribute("aria-label", "Ranked bars: " + rows.map(r => r[0] + " " + PREFIX + r[1] + SUFFIX).join(", "));
+</script>
+</body></html>

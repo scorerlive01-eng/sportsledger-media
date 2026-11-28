@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<!-- VERSUS: two numbers side by side. Works as a cover (set header right to "01 / 07") or a data slide.
+     PLACEHOLDER CONTENT: replace both numbers, labels, the multiple and the source.
+     Left = the comparison (coral), right = the subject (teal), bigger number gets the amber multiple line.
+     The two bars at the bottom are proportional: set LEFT and RIGHT to the raw values. -->
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px; background: #0E1726; color: #F3F0E8; font-family: Inter, sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid #26344D; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #9AA6B8">
+<span>THE SPORTS LEDGER</span><span>02 / 07</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #F5B642">THE GAP</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.03em">Headline that frames the comparison</p>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid #26344D; border-bottom: 1px solid #26344D">
+<div style="padding: 40px 32px 40px 0; border-right: 1px solid #26344D; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #F28C6B">THEN / THEM</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 120px; line-height: 1; letter-spacing: -0.04em">₹X cr</span>
+<span style="font-size: 30px; line-height: 1.35; color: #B7C0CE">What this number is</span>
+</div>
+<div style="padding: 40px 0 40px 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #4FD1C5">NOW / US</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 120px; line-height: 1; letter-spacing: -0.04em">₹Y cr</span>
+<span style="font-size: 30px; line-height: 1.35; color: #B7C0CE">What this number is</span>
+</div>
+</div>
+<div id="bars" role="img" aria-label="Proportional comparison bars" style="display: flex; flex-direction: column; gap: 18px"></div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em"><span id="mult" style="color: #F5B642"></span> the [thing]</p>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #9AA6B8">
+<span>@thesportsledger_official</span><span>Source: [short source, year]</span>
+</div>
+</div>
+<script>
+const LEFT = 30, RIGHT = 120;   // raw values behind the two big numbers
+const max = Math.max(LEFT, RIGHT), b = document.getElementById("bars");
+[[LEFT, "#F28C6B"], [RIGHT, "#4FD1C5"]].forEach(([v, c]) => b.insertAdjacentHTML("beforeend", `<div style="width:${(v / max) * 100}%;height:28px;border-radius:6px;background:${c}"></div>`));
+const m = max / Math.min(LEFT, RIGHT);
+document.getElementById("mult").textContent = (m >= 10 ? Math.round(m) : m.toFixed(1).replace(/\.0$/, "")) + "×";
+</script>
+</body></html>

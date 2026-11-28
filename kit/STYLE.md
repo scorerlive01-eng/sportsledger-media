@@ -8,6 +8,12 @@ Audience: Indian sports fans who like business and numbers. Global comparisons w
 - Start every new post by copying the closest file in `kit/templates/` and changing the content.
   `carousel-slide-01.html` = hook slide, `-02`…`-06` = data slides (big number, cards, bars),
   `-05` = the amber "twist" slide, `-07` = closing slide with sources. `stat-card.html` = single image.
+  Chart templates (content in them is PLACEHOLDER; edit the data block at the bottom, sizes are computed):
+  `ranked-bars.html` = top-N horizontal bars, #1 amber; `line-trend.html` = change over time with one
+  annotated moment; `waffle-100.html` = 10 × 10 dot grid for "X in 100" shares; `versus.html` = two
+  numbers side by side (works as a cover or a data slide).
+- Design ideas (cover types, carousel arcs, chart rules) live in the playbook:
+  https://claude.ai/artifact/TmZm3WbhYFTCUJTW7cjEtT
 - Render with `python3 kit/render.py <out_dir> slide1.html slide2.html …`, then LOOK at every JPEG
   before showing it. Nothing may overflow or touch the 88 px margin; content must fit comfortably.
 
@@ -16,6 +22,8 @@ Audience: Indian sports fans who like business and numbers. Global comparisons w
 - Text off-white `#F3F0E8`; secondary text `#B7C0CE`; labels `#9AA6B8`.
 - Accent amber `#F5B642` (main). Chart colours: teal `#4FD1C5`, coral `#F28C6B`, grey `#5A6880`.
 - One amber-background slide per carousel at most (the twist), navy text on it.
+- Colour roles: amber = "look here" (the one number or bar that matters), teal = growth / the subject,
+  coral = cost, loss / the comparison, grey = context. Highlight one thing, grey the rest.
 
 ## Type
 - Headlines and big numbers: Space Grotesk 700 (500 for softer lines), tight letter-spacing.
@@ -26,7 +34,9 @@ Audience: Indian sports fans who like business and numbers. Global comparisons w
 - Header: "THE SPORTS LEDGER" left, slide count ("02 / 07") or "STAT CARD" right, thin rule under it.
 - Footer: "@thesportsledger_official" left, source line right.
 - No emoji on slides, no stock photos, no photos of real people, no team logos or league marks.
-- Charts are real and proportional (bar lengths/heights computed from the numbers).
+- Charts are real and proportional (bar lengths/heights computed from the numbers), bar axes start at 0.
+- Headlines state the finding ("X grew 6× in 15 years"), not the topic ("X 2008–2023").
+- Source line on every chart slide, not only the closing slide.
 
 ## Facts
 - Every number is looked up fresh and cited on the slide footer and in the caption.
@@ -36,7 +46,7 @@ Audience: Indian sports fans who like business and numbers. Global comparisons w
 ## Caption
 - Line 1: the hook (a surprising claim or number). Then 2–4 short lines of the key numbers.
 - A question to drive comments. A "save this" line when useful. A sources line.
-- 8–15 hashtags, always ending with #TheSportsLedger. Max 2,200 characters.
+- 3–5 hashtags (Instagram's limit is 5 per post), always ending with #TheSportsLedger. Max 2,200 characters.
 - Alt text: one plain sentence describing the chart and its numbers.
 
 ## Pillars

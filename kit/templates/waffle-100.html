@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<!-- WAFFLE (10 × 10 = 100 dots), for "X in 100" shares. PLACEHOLDER CONTENT: replace SHARE, text and source.
+     Set SHARE (0–100, rounded to a whole number); that many dots turn amber, filled row by row from the top. -->
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px; background: #0E1726; color: #F3F0E8; font-family: Inter, sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid #26344D; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #9AA6B8">
+<span>THE SPORTS LEDGER</span><span>05 / 07</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #F5B642">THE SHARE</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.03em">Only <span id="n" style="color: #F5B642"></span> in every 100 [things] are [the point]</p>
+</div>
+<div style="display: flex; gap: 56px; align-items: center">
+<div id="grid" role="img" aria-label="Dot grid" style="display: grid; grid-template-columns: repeat(10, 46px); gap: 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 28px; font-size: 30px; line-height: 1.35; color: #B7C0CE">
+<div><span style="display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #F5B642; vertical-align: -3px; margin-right: 14px"></span>What the amber dots are</div>
+<div><span style="display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #26344D; vertical-align: -3px; margin-right: 14px"></span>Everything else</div>
+</div>
+</div>
+<div style="background: #16223A; border-radius: 20px; padding: 32px 36px; font-size: 30px; line-height: 1.4; color: #D6DCE5">One-line context for why the share matters.</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #9AA6B8">
+<span>@thesportsledger_official</span><span>Source: [short source, year]</span>
+</div>
+</div>
+<script>
+const SHARE = 18;
+const g = document.getElementById("grid");
+for (let i = 0; i < 100; i++) g.insertAdjacentHTML("beforeend", `<div style="width:46px;height:46px;border-radius:50%;background:${i < SHARE ? "#F5B642" : "#26344D"}"></div>`);
+document.getElementById("n").textContent = SHARE;
+g.setAttribute("aria-label", SHARE + " of 100 dots highlighted");
+</script>
+</body></html>
