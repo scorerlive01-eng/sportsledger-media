@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<!-- LINE TREND (5–20 points). PLACEHOLDER CONTENT: replace every value, the note and the source.
+     Edit only POINTS / NOTE below. The y-axis starts at 0; the line is scaled from the data.
+     Only the first and last values are labelled; the last point is amber. NOTE marks one moment. -->
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px; background: #0E1726; color: #F3F0E8; font-family: Inter, sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid #26344D; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #9AA6B8">
+<span>THE SPORTS LEDGER</span><span>03 / 07</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #F5B642">THE TREND</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.03em">Headline that states the change, e.g. it grew N× in N years</p>
+</div>
+<svg id="chart" role="img" aria-label="Line chart" width="904" height="560" viewBox="0 0 904 560" style="overflow: visible"></svg>
+<div style="background: #16223A; border-radius: 20px; padding: 32px 36px; font-size: 30px; line-height: 1.4; color: #D6DCE5">One-line takeaway: <span style="color: #F5B642; font-weight: 600">the so-what</span>.</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #9AA6B8">
+<span>@thesportsledger_official</span><span>Source: [short source, years]</span>
+</div>
+</div>
+<script>
+const PREFIX = "₹", SUFFIX = " cr";  // value shown as PREFIX + number + SUFFIX
+const POINTS = [["2008", 10], ["2011", 14], ["2014", 22], ["2017", 48], ["2020", 55], ["2023", 120]]; // [x label, value]
+const NOTE = { index: 3, text: "2017: what happened" };   // set to null for no annotation
+const W = 904, H = 560, padT = 70, padB = 56, padL = 12, padR = 20;
+const max = Math.max(...POINTS.map(p => p[1])) * 1.08;
+const x = i => padL + (i / (POINTS.length - 1)) * (W - padL - padR);
+const y = v => padT + (1 - v / max) * (H - padT - padB);
+const s = document.getElementById("chart"), ns = "http://www.w3.org/2000/svg";
+const el = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; s.appendChild(e); return e; };
+el("line", { x1: 0, x2: W, y1: y(0), y2: y(0), stroke: "#26344D", "stroke-width": 2 });
+if (NOTE) { const nx = x(NOTE.index);
+  el("line", { x1: nx, x2: nx, y1: y(POINTS[NOTE.index][1]) - 14, y2: padT - 20, stroke: "#9AA6B8", "stroke-width": 2, "stroke-dasharray": "4 6" });
+  el("text", { x: nx, y: padT - 34, fill: "#9AA6B8", "font-family": "JetBrains Mono", "font-size": 22, "text-anchor": "middle" }, NOTE.text); }
+el("polyline", { points: POINTS.map((p, i) => x(i) + "," + y(p[1])).join(" "), fill: "none", stroke: "#4FD1C5", "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" });
+POINTS.forEach((p, i) => {
+  const last = i === POINTS.length - 1, first = i === 0;
+  el("circle", { cx: x(i), cy: y(p[1]), r: last ? 12 : 6, fill: last ? "#F5B642" : "#4FD1C5" });
+  if (first || last) el("text", { x: x(i), y: y(p[1]) - 26, fill: last ? "#F5B642" : "#F3F0E8", "font-family": "Space Grotesk", "font-weight": 700, "font-size": 40, "text-anchor": last ? "end" : "start" }, PREFIX + p[1].toLocaleString("en-IN") + SUFFIX);
+  if (first || last || i % Math.ceil(POINTS.length / 6) === 0) el("text", { x: x(i), y: H - 12, fill: "#9AA6B8", "font-family": "JetBrains Mono", "font-size": 22, "text-anchor": first ? "start" : last ? "end" : "middle" }, p[0]);
+});
+s.setAttribute("aria-label", "Line chart: " + POINTS.map(p => p[0] + " " + PREFIX + p[1] + SUFFIX).join(", "));
+</script>
+</body></html>
