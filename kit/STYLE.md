@@ -12,8 +12,8 @@ Audience: Indian sports fans who like business and numbers. Global comparisons w
   `ranked-bars.html` = top-N horizontal bars, #1 amber; `line-trend.html` = change over time with one
   annotated moment; `waffle-100.html` = 10 × 10 dot grid for "X in 100" shares; `versus.html` = two
   numbers side by side (works as a cover or a data slide).
-- Design ideas (cover types, carousel arcs, chart rules) live in the playbook:
-  https://claude.ai/artifact/TmZm3WbhYFTCUJTW7cjEtT
+- Design ideas (cover types, carousel arcs, chart chooser, captions, pre-publish checklist) live in
+  `kit/PLAYBOOK.md`. Read it before every draft and run its checklist on the rendered slides.
 - Render with `python3 kit/render.py <out_dir> slide1.html slide2.html …`, then LOOK at every JPEG
   before showing it. Nothing may overflow or touch the 88 px margin; content must fit comfortably.
 
