@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px; background: #0E1726; color: #F3F0E8; font-family: Inter, sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid #26344D; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #9AA6B8">
+<span>THE SPORTS LEDGER</span><span>STAT CARD</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #4FD1C5">HOCKEY INDIA LEAGUE AUCTION · 7 DEC</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 76px; line-height: 1.04; letter-spacing: -0.03em">One IPL buy costs more than six hockey squads.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #26344D; border-bottom: 1px solid #26344D">
+<div style="padding: 36px 32px 36px 0; border-right: 1px solid #26344D; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #4FD1C5">HOCKEY · PER TEAM</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 120px; line-height: 1; letter-spacing: -0.04em">₹4 cr</span>
+<span style="font-size: 28px; line-height: 1.35; color: #B7C0CE">Salary cap for a whole HIL men's squad, 2026–27</span>
+</div>
+<div style="padding: 36px 0 36px 32px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #F28C6B">CRICKET · ONE PLAYER</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 120px; line-height: 1; letter-spacing: -0.04em">₹27 cr</span>
+<span style="font-size: 28px; line-height: 1.35; color: #B7C0CE">Rishabh Pant to LSG, the IPL's record auction price</span>
+</div>
+</div>
+
+<div role="img" aria-label="Six HIL squad caps of 4 crore each add up to 24 crore, shorter than Pant's 27 crore bar" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.08em; color: #9AA6B8"><span>ALL 6 HIL MEN'S TEAMS</span><span style="color: #F3F0E8">₹24 cr</span></div>
+<div id="hil" style="display: flex; gap: 4px; height: 40px"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.08em; color: #9AA6B8"><span>ONE IPL PLAYER</span><span style="color: #F3F0E8">₹27 cr</span></div>
+<div id="ipl" style="height: 40px; border-radius: 6px; background: #F28C6B"></div>
+</div>
+</div>
+
+<div style="background: #16223A; border-radius: 18px; padding: 28px 32px; font-size: 32px; line-height: 1.35">
+India captain Harmanpreet Singh went for <span style="color: #F5B642; font-weight: 600">₹78 lakh</span> in the 2024 HIL auction: about 1/35th of Pant.
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #9AA6B8">
+<span>Hockey India via IANS/ANI (26 Nov 2026) · Business Today · PTI</span>
+<span>@thesportsledger_official</span>
+</div>
+</div>
+<script>
+// Proportional: full width = ₹27 cr. Six segments of ₹4 cr each (gaps are 4px, subtracted evenly).
+const W = 1080 - 176, FULL = 27, GAP = 4;
+const seg = (4 / FULL) * W - GAP * 5 / 6;
+const h = document.getElementById("hil");
+for (let i = 0; i < 6; i++) h.insertAdjacentHTML("beforeend", `<div style="width:${seg}px;height:40px;border-radius:6px;background:#4FD1C5"></div>`);
+document.getElementById("ipl").style.width = W + "px";
+</script>
+</body></html>
