@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/node_modules/@fontsource/space-grotesk/500.css">
+<link rel="stylesheet" href="fonts/node_modules/@fontsource/space-grotesk/700.css">
+<link rel="stylesheet" href="fonts/node_modules/@fontsource/inter/500.css">
+<link rel="stylesheet" href="fonts/node_modules/@fontsource/inter/600.css">
+<link rel="stylesheet" href="fonts/node_modules/@fontsource/jetbrains-mono/500.css">
+<style>
+body{margin:0;background:#000}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0E1726;color:#F3F0E8;font-family:Inter,sans-serif}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+#shade{position:absolute;inset:0}
+#fg{position:absolute;inset:0}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.035em}
+.top{position:absolute;left:88px;right:88px;top:150px;display:flex;justify-content:space-between;font-size:26px;color:#C9D1DC;padding-bottom:22px;border-bottom:1px solid rgba(243,240,232,.25)}
+.stage{position:absolute;left:88px;right:88px;top:300px;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.src{font-size:24px;color:#C9D1DC}
+</style></head><body><div id="v"><img id="bg"><div id="shade"></div><div id="fg"></div></div>
+<script>
+const E=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const F=(t,a,d=.35)=>E((t-a)/d);
+const up=(t,a)=>`opacity:${F(t,a)};transform:translateY(${(1-F(t,a))*36}px)`;
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+const SH='linear-gradient(180deg,rgba(14,23,38,.86) 0%,rgba(14,23,38,.66) 38%,rgba(14,23,38,.25) 62%,rgba(14,23,38,.55) 82%,rgba(14,23,38,.85) 100%)';
+const hdr=`<div class="top mono"><span>The Sports Ledger</span><span>WPL money</span></div>`;
+// each scene: [duration, bg spec, html(t)]; bg: {video:'v1', n:frames} or {img:'s2.png', zoom:[a,b], pan:[x0,y0,x1,y1]}
+const S=[
+[4.0,{video:'v1'},t=>`${hdr}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,.1)}">TV money per match</div>
+<div class="g" style="font-size:92px;line-height:1.04;margin-top:22px;${up(t,.2)}">One IPL match is worth</div>
+<div style="display:flex;align-items:baseline;gap:28px;${up(t,.6)}"><span class="g" style="font-size:330px;line-height:1;color:#F5B642">${Math.max(1,Math.round(17*F(t,.6,1.3)))}</span><span class="g" style="font-size:92px;line-height:1.04">WPL<br>matches</span></div>
+<div class="src mono" style="margin-top:30px;${up(t,1.9)}">₹118 cr vs ₹7.09 cr · BCCI, 2023–27</div></div>`],
+[3.5,{img:'s2.png',zoom:[1.04,1.16],pan:[0,30,0,-10]},t=>`${hdr}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">Yet owners paid</div>
+<div class="g" style="font-size:168px;line-height:1.02;margin-top:18px;${up(t,.1)}">₹${fmt(4670*F(t,.15,1.4))} cr</div>
+<div class="g" style="font-weight:500;font-size:60px;line-height:1.15;margin-top:14px;${up(t,.5)}">for five WPL teams</div>
+<div style="font-size:40px;font-weight:500;margin-top:40px;color:#E6EAF0;${up(t,1.4)}">Adani's alone: <b style="color:#F3F0E8">₹1,289 cr</b></div>
+<div class="src mono" style="margin-top:30px;${up(t,1.7)}">BCCI via ESPNcricinfo · 2023</div></div>`],
+[3.5,{img:'s3.png',zoom:[1.14,1.03],pan:[0,0,0,0]},t=>`${hdr}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">The TV money</div>
+<div class="g" style="font-size:300px;line-height:1;margin-top:6px;color:#F5B642;${up(t,.1)}">${Math.round(80*F(t,.15,1.1))}%</div>
+<div class="g" style="font-weight:500;font-size:60px;line-height:1.15;${up(t,.5)}">of the ₹951 cr deal goes to the five teams</div>
+<div style="font-size:40px;font-weight:500;margin-top:40px;color:#E6EAF0;${up(t,1.4)}">≈ <b style="color:#F3F0E8">₹30 cr</b> per team, every year</div>
+<div class="src mono" style="margin-top:30px;${up(t,1.7)}">BCCI · ESPNcricinfo · ₹30 cr: our maths</div></div>`],
+[3.3,{img:'s4.png',zoom:[1.03,1.13],pan:[-20,0,20,0]},t=>`${hdr}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">The wage bill</div>
+<div class="g" style="font-size:240px;line-height:1;margin-top:10px;${up(t,.1)}">₹${Math.round(15*F(t,.15,1))} cr</div>
+<div class="g" style="font-weight:500;font-size:60px;line-height:1.15;${up(t,.45)}">caps a whole squad's salaries</div>
+<div style="font-size:40px;font-weight:500;margin-top:40px;color:#E6EAF0;${up(t,1.3)}">TV money covers it <b style="color:#F5B642">twice</b></div>
+<div class="src mono" style="margin-top:30px;${up(t,1.6)}">Outlook, Oct 2026 · our maths</div></div>`],
+[4.4,{video:'v5'},t=>`${hdr}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">The twist</div>
+<div class="g" style="font-weight:500;font-size:60px;line-height:1.15;margin-top:22px;${up(t,.15)}">Adani paid, for one team</div>
+<div class="g" style="font-size:170px;line-height:1.02;${up(t,.3)}">₹1,289 cr</div>
+<div class="g" style="font-weight:500;font-size:60px;line-height:1.15;margin-top:60px;${up(t,1.6)}">Whole league, valued in 2025</div>
+<div class="g" style="font-size:170px;line-height:1.02;color:#F5B642;${up(t,1.75)}">₹1,275 cr</div>
+<div class="src mono" style="margin-top:30px;${up(t,2.6)}">D&amp;P Advisory, 2025 · BCCI, 2023</div></div>`],
+[3.6,{img:'s6.png',zoom:[1.12,1.02],pan:[0,-40,0,0]},t=>`${hdr}<div class="stage">
+<div class="g" style="font-size:112px;line-height:1.04;margin-top:40px;${up(t,.1)}">Was <span style="color:#F5B642">₹1,289 cr</span> for one team a smart bet?</div>
+<div style="font-size:46px;font-weight:600;margin-top:44px;${up(t,.8)}">Tell us in the comments ↓</div>
+<div class="mono" style="margin-top:40px;font-size:30px;color:#C9D1DC;${up(t,1.2)}">Full breakdown + sources: our latest carousel</div></div>`],
+];
+window.DUR=S.map(s=>s[0]);
+window.BG=S.map(s=>s[1]);
+window.draw=(i,t,frameSrc)=>{
+  const [d,bg,f]=S[i];
+  const img=document.getElementById('bg');
+  if(bg.video){ img.src=frameSrc; img.style.transform=`scale(${1+0.03*t/d})`; }
+  else { const p=Math.min(t/d,1), z=bg.zoom[0]+(bg.zoom[1]-bg.zoom[0])*p, x=bg.pan[0]+(bg.pan[2]-bg.pan[0])*p, y=bg.pan[1]+(bg.pan[3]-bg.pan[1])*p;
+         img.src=bg.img; img.style.transform=`translate(${x}px,${y}px) scale(${z})`; }
+  document.getElementById('shade').style.background=SH;
+  document.getElementById('fg').innerHTML=f(t);
+  const fade=Math.min(F(t,0,.18),1-F(t,d-.15,.15));
+  document.getElementById('v').style.opacity=(i===0?Math.max(fade,F(t,0,.01)):fade)+'';
+};
+</script></body></html>
