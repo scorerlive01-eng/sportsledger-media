@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0E1726}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0E1726;color:#F3F0E8;font-family:Inter,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.035em}
+.top{position:absolute;left:88px;right:88px;top:150px;display:flex;justify-content:space-between;font-size:26px;color:#9AA6B8;padding-bottom:24px;border-bottom:1px solid #26344D}
+.stage{position:absolute;left:88px;right:88px;top:340px}
+.o{opacity:0}
+</style></head><body><div id="v"></div>
+<script>
+const E=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const F=(t,a,d=.4)=>E((t-a)/d);            // fade/progress 0..1 from time a over d
+const up=(t,a)=>`opacity:${F(t,a)};transform:translateY(${(1-F(t,a))*40}px)`;
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+const S=[];
+const hdr=(bg)=>`<div class="top mono" style="${bg?'color:#0E1726;border-color:#0E1726':''}"><span>THE SPORTS LEDGER</span><span>WPL MONEY</span></div>`;
+// 0 HOOK 4.5s
+S.push([4.5,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">TV MONEY PER MATCH</div>
+<div class="g" style="font-size:104px;line-height:1.02;margin-top:24px;${up(t,.15)}">One IPL match is worth <span style="color:#F5B642">${Math.round(17*F(t,1.6,1.2))||''}${t>1.6?'':''}</span>${t>1.6?' WPL matches':'…'}</div>
+<div style="margin-top:110px;display:flex;flex-direction:column;gap:56px">
+ <div style="${up(t,.5)}"><div style="display:flex;justify-content:space-between;font-size:40px"><span class="mono" style="color:#4FD1C5;font-size:30px">WPL MATCH</span><span class="g" style="font-size:64px">₹${(7.09*F(t,.6,.8)).toFixed(2)} cr</span></div>
+ <div style="margin-top:18px;height:56px;width:${904*7.09/118.02*F(t,.6,.8)}px;min-width:${t>.6?10:0}px;background:#4FD1C5;border-radius:8px"></div></div>
+ <div style="${up(t,.9)}"><div style="display:flex;justify-content:space-between"><span class="mono" style="color:#F28C6B;font-size:30px">IPL MATCH</span><span class="g" style="font-size:64px">₹${fmt(118.02*F(t,1,1.4))} cr</span></div>
+ <div style="margin-top:18px;height:56px;width:${904*F(t,1,1.4)}px;background:#F28C6B;border-radius:8px"></div></div>
+</div>
+<div class="mono" style="margin-top:60px;font-size:24px;color:#9AA6B8;${up(t,2.6)}">BCCI MEDIA-RIGHTS DEALS, 2023–27</div>
+</div>`]);
+// 1 PRICE TAG 5s
+const teams=[["Gujarat Giants · Adani",1289],["Mumbai Indians",913],["RCB",901],["Delhi Capitals",810],["UP Warriorz · Capri",757]];
+S.push([5,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">YET OWNERS PAID</div>
+<div class="g" style="font-size:150px;line-height:1;margin-top:20px;${up(t,.1)}">₹${fmt(4670*F(t,.2,1.6))} cr</div>
+<div style="font-size:44px;color:#B7C0CE;margin-top:16px;${up(t,.3)}">for five WPL teams in 2023</div>
+<div style="margin-top:90px;display:flex;flex-direction:column;gap:38px">${teams.map(([n,v],i)=>{const a=.9+i*.25,p=F(t,a,.8);return `<div style="opacity:${F(t,a,.3)}">
+<div style="font-size:36px;color:${i?'#B7C0CE':'#F3F0E8'};font-weight:${i?500:600}">${n}</div>
+<div style="display:flex;align-items:center;gap:20px;margin-top:10px"><div style="height:52px;width:${700*v/1289*p}px;background:${i?'#5A6880':'#F5B642'};border-radius:8px"></div><span class="g" style="font-size:44px;color:${i?'#F3F0E8':'#F5B642'}">₹${fmt(v*p)} cr</span></div></div>`}).join('')}</div>
+<div class="mono" style="margin-top:56px;font-size:24px;color:#9AA6B8;${up(t,2.4)}">BCCI VIA ESPNCRICINFO, PTI</div></div>`]);
+// 2 INCOME VS WAGES 5s
+S.push([5,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">WHERE THE MONEY COMES FROM</div>
+<div class="g" style="font-size:96px;line-height:1.04;margin-top:24px;${up(t,.15)}">Teams keep 80% of the ₹951 cr TV deal</div>
+<div style="margin-top:80px;display:flex;height:120px;border-radius:14px;overflow:hidden;gap:6px;${up(t,.6)}">
+<div style="width:${80*F(t,.8,1)}%;background:#F5B642;color:#0E1726;display:flex;align-items:center;padding-left:24px;box-sizing:border-box" class="g"><span style="font-size:48px">80%</span></div><div style="flex-grow:1;background:#5A6880"></div></div>
+<div class="mono" style="font-size:28px;color:#9AA6B8;margin-top:90px;${up(t,1.9)}">PER TEAM, PER SEASON</div>
+<div style="margin-top:30px;${up(t,2)}"><div style="font-size:38px;color:#B7C0CE"><span class="mono" style="color:#4FD1C5;font-size:28px">IN</span>&nbsp; TV share, approx.</div>
+<div style="display:flex;align-items:center;gap:20px;margin-top:12px"><div style="height:64px;width:${640*F(t,2.1,.9)}px;background:#4FD1C5;border-radius:8px"></div><span class="g" style="font-size:56px">₹30 cr</span></div></div>
+<div style="margin-top:44px;${up(t,2.6)}"><div style="font-size:38px;color:#B7C0CE"><span class="mono" style="color:#F28C6B;font-size:28px">OUT</span>&nbsp; salary cap, whole squad</div>
+<div style="display:flex;align-items:center;gap:20px;margin-top:12px"><div style="height:64px;width:${320*F(t,2.7,.9)}px;background:#F28C6B;border-radius:8px"></div><span class="g" style="font-size:56px">₹15 cr</span></div></div>
+<div class="mono" style="margin-top:56px;font-size:24px;color:#9AA6B8;${up(t,3.2)}">BCCI · ESPNCRICINFO · OUTLOOK · OUR MATHS</div></div>`]);
+// 3 TWIST amber 5s
+S.push([5,t=>`<div style="position:absolute;inset:0;background:#F5B642;color:#0E1726">${hdr(1)}<div class="stage">
+<div class="mono" style="font-size:28px;${up(t,0)}">THE TWIST</div>
+<div class="g" style="font-size:100px;line-height:1.02;margin-top:24px;${up(t,.15)}">The whole WPL is now valued below one team's price tag</div>
+<div style="margin-top:100px;border-top:3px solid #0E1726;padding-top:50px;display:flex;flex-direction:column;gap:60px">
+<div style="${up(t,1)}"><div class="mono" style="font-size:28px">ADANI'S BID FOR ONE TEAM, 2023</div><div class="g" style="font-size:130px;line-height:1.05">₹${fmt(1289*F(t,1.1,1.2))} cr</div></div>
+<div style="${up(t,2.2)}"><div class="mono" style="font-size:28px">WHOLE LEAGUE, 2025 (D&amp;P ADVISORY)</div><div class="g" style="font-size:130px;line-height:1.05">₹${fmt(1275*F(t,2.3,1.2))} cr</div></div>
+</div></div></div>`]);
+// 4 WNBA 4.5s
+S.push([4.5,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">THE GLOBAL BET</div>
+<div class="g" style="font-size:100px;line-height:1.04;margin-top:24px;${up(t,.15)}">WNBA entry fees jumped 5× in two years</div>
+<div style="margin-top:60px;height:720px;display:flex;align-items:flex-end;gap:60px;border-bottom:2px solid #26344D">
+${[["2023–24","$50M",50,"#5A6880",.6],["2025","$250M",250,"#F5B642",1.2]].map(([y,l,v,c,a])=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;opacity:${F(t,a,.3)}">
+<span class="g" style="font-size:${v>100?84:60}px;color:${v>100?'#F5B642':'#F3F0E8'}">${l}</span><div style="width:260px;height:${v/250*520*F(t,a,1)}px;background:${c};border-radius:12px 12px 0 0"></div></div>`).join('')}</div>
+<div style="display:flex;gap:60px;margin-top:16px" class="mono"><span style="flex:1;text-align:center;font-size:24px;color:#9AA6B8">2023–24</span><span style="flex:1;text-align:center;font-size:24px;color:#9AA6B8">2025</span></div>
+<div style="font-size:40px;line-height:1.35;color:#D6DCE5;margin-top:50px;${up(t,2.4)}">WPL owners made the same bet.</div>
+<div class="mono" style="margin-top:30px;font-size:24px;color:#9AA6B8;${up(t,2.6)}">BLOOMBERG · FRONT OFFICE SPORTS</div></div>`]);
+// 5 OUTRO 4s
+S.push([4,t=>`${hdr()}<div class="stage">
+<div class="g" style="font-size:110px;line-height:1.04;margin-top:120px;${up(t,0)}">Was <span style="color:#F5B642">₹1,289 cr</span> for one team a smart bet?</div>
+<div style="font-size:48px;color:#B7C0CE;margin-top:50px;${up(t,.5)}">Tell us in the comments.</div>
+<div style="margin-top:120px;background:#16223A;border-radius:24px;padding:40px 44px;font-size:42px;line-height:1.35;${up(t,1)}">Full breakdown with sources in our latest carousel.</div>
+<div class="mono" style="margin-top:60px;font-size:34px;color:#F5B642;${up(t,1.4)}">@THESPORTSLEDGER_OFFICIAL</div></div>`]);
+window.DUR=S.map(s=>s[0]);
+window.draw=(i,t)=>{const [d,f]=S[i];let h=f(t);const fi=Math.min(F(t,0,.25),1-F(t,d-.25,.25));document.getElementById('v').innerHTML=h;document.getElementById('v').style.opacity=i===0?Math.min(1,1-F(t,d-.25,.25))+'' : fi+'';};
+</script></body></html>
