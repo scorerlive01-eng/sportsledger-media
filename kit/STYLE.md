@@ -1,7 +1,18 @@
 # The Sports Ledger — house style
 
 Page: @thesportsledger_official. Positioning: "The data and money behind the game."
-Audience: Indian sports fans who like business and numbers. Global comparisons welcome, Indian base.
+Audience: Indian sports fans who like numbers. About half the posts are pure sports (records, streaks,
+match and tournament numbers, "who's better" debates settled with stats); the other half are money.
+Global comparisons welcome, Indian base.
+
+## Reels first (from 8 Dec 2026)
+- Every post leads with a Reel: 1080 × 1920, 12–25 s, MP4 (H.264, 30 fps). The carousel or stat card is the
+  companion post, made only when the topic needs the depth.
+- Second 1 is the hook: the single biggest number or the quiz question on screen, moving, no intro, no logo.
+- Build Reels in HTML + code animation (see PLAYBOOK.md section 9; copy
+  `drafts/2026-12-06-wpl-business/reel/` as the starting point). Same colours, fonts and source rules as slides;
+  keep text out of the top 220 px and bottom 380 px (Instagram UI).
+- No music is added by us; Gaurav can add trending audio in the app if he posts it himself.
 
 ## Format
 - Every slide is 1080 × 1350 px (4:5). Carousels: 5–8 slides. Stat cards: 1 slide.
@@ -70,8 +81,10 @@ Audience: Indian sports fans who like business and numbers. Global comparisons w
   https://commons.wikimedia.org/w/index.php?search=<Player+Name>&title=Special:MediaSearch&type=image
 - A missing photo never holds up a post: the card goes out in the no-photo design.
 
-## Pillars
-- Money Monday: how leagues, clubs and athletes make money.
-- Stat Card (Wed): one striking number, single image.
-- Deep Dive (Fri): 6–8 slide carousel on one big story.
-- Rising Sports (Sun): padel, pickleball, kabaddi, women's sport, esports as industries.
+## Pillars (about 50/50 sports and money)
+- Sports Stats: records, streaks, match and tournament numbers, player comparisons, "best ever" debates
+  settled with data. Live moments first (India matches, the auction, finals, records falling).
+- Money: how leagues, clubs and athletes make money (deals, auctions, sponsors, media rights, valuations),
+  including rising sports and women's sport.
+- Fan Quiz: an interactive Reel (guess the price, higher or lower, guess the player or team from the numbers,
+  this or that). The answer comes at the end; the caption asks for guesses in the comments.

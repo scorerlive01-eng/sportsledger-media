@@ -137,3 +137,37 @@ Learn the approach; never copy names, branding, layouts pixel-for-pixel or artwo
 - [ ] No real people's photos except ones Gaurav sent himself, credited on the card
 - [ ] Caption: searchable first line, a question with a side to take, 3–5 hashtags, sources
 - [ ] Alt text written
+- [ ] Reel: hook readable and moving in second 1; every scene checked as a frame; MP4 plays end to end
+- [ ] A question or guess for comments, and a Story poll question for Gaurav
+
+## 9. Reels — the main format (from 8 Dec 2026)
+The week ending 6 Dec: the one Reel reached 100 people (99 non-followers); feed posts averaged 3.4. Two-thirds
+of Reel viewers left in the first 3 seconds, so the opening is everything.
+- **Second 0–1:** the hook on screen and already moving: the biggest number counting up, or the quiz question.
+  Never a title card, logo or "did you know".
+- **Shape (12–25 s):** hook (3 s) → 2–4 beats of one number or bar each (3–5 s each) → twist or answer
+  (3–4 s) → end card with the question for comments (2–3 s). One idea per beat, max ~12 words on screen.
+- **Motion:** numbers count up, bars grow, the answer is revealed last. Source line on every data beat.
+- **Build:** copy `drafts/2026-12-06-wpl-business/reel/` (reel.html scenes + render_reel.py), change the scenes,
+  render to MP4, look at a frame from every scene before showing Gaurav.
+- **Cover:** a 1080 × 1920 JPEG frame with the hook readable in the 4:5 grid crop.
+- **Trial Reels:** for experiments (new formats, new topics), publish as a Trial Reel (shown to non-followers
+  first, auto-shared with followers if it performs: graduation_strategy SS_PERFORMANCE).
+
+## 10. Engagement formats — give fans something to do
+- **Guess the price / guess the player:** show the clues or stats, pause 2 s on "Your guess?", then reveal.
+- **Higher or lower:** two players or deals, one number shown, the other revealed.
+- **This or that:** two players' numbers side by side at the same age or stage; the caption asks "Who'd you pick?".
+- **Predict it:** before a big moment (auction top buy, a final, a record chase), ask for predictions; post the
+  answer afterwards and call out the closest comment.
+- **Record watch:** "X needs N more to pass Y" before a match; update after.
+- Every post day: one Story with a poll or quiz question tied to the post (Gaurav adds the sticker in the app;
+  the API can't place stickers). Send him the Story image and the exact question.
+- Captions: end with a question that has a side to take or a guess to make, never "Thoughts?".
+
+## 11. Sports Stats ideas (evergreen, India-first)
+Most Test/ODI/T20I hundreds by Indians and who's closing in · India's best and worst chases · fastest to
+milestones (runs, wickets) · World Cup records (cricket, hockey) · India's Olympic medals by sport · Neeraj
+Chopra's throws over the years · chess: India's grandmasters count over time · ISL top scorers · PKL raid points
+records · IPL: highest totals, most sixes by season, Orange/Purple Cap winners' numbers · players compared at the
+same age. Always pair with what's happening now (an upcoming match, series or record chase).
