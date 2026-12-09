@@ -12,7 +12,8 @@ Global comparisons welcome, Indian base.
 - Build Reels in HTML + code animation (see PLAYBOOK.md section 9; copy
   `drafts/2026-12-06-wpl-business/reel/` as the starting point). Same colours, fonts and source rules as slides;
   keep text out of the top 220 px and bottom 380 px (Instagram UI).
-- No music is added by us; Gaurav can add trending audio in the app if he posts it himself.
+- No music is added by us. Gaurav posts every Reel himself from the app so he can add trending audio
+  (his standing choice, 9 Dec 2026): after his ok, send him the final MP4, cover and caption; never publish a Reel.
 
 ## Format
 - Every slide is 1080 × 1350 px (4:5). Carousels: 5–8 slides. Stat cards: 1 slide.
