@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0E1726}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0E1726;color:#F3F0E8;font-family:Inter,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.035em}
+.top{position:absolute;left:88px;right:88px;top:240px;display:flex;justify-content:space-between;font-size:26px;color:#9AA6B8;padding-bottom:24px;border-bottom:1px solid #26344D}
+.stage{position:absolute;left:88px;right:88px;top:380px}
+</style></head><body><div id="v"></div>
+<script>
+const E=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const F=(t,a,d=.4)=>E((t-a)/d);
+const up=(t,a)=>`opacity:${F(t,a)};transform:translateY(${(1-F(t,a))*40}px)`;
+const S=[];
+const hdr=(bg)=>`<div class="top mono" style="${bg?'color:#0E1726;border-color:#0E1726':''}"><span>THE SPORTS LEDGER</span><span>BWF WORLD TOUR FINALS</span></div>`;
+const W=904;
+// 0 HOOK 4s — headline visible from frame 0, minutes count up
+S.push([4,t=>`${hdr()}<div class="stage">
+<div class="g" style="font-size:104px;line-height:1.03">Lakshya Sen beat the world No. 1 in</div>
+<div style="display:flex;align-items:baseline;gap:28px;margin-top:40px"><span class="g" style="font-size:420px;line-height:.9;color:#F5B642">${Math.round(35*F(t,0,1.6))}</span><span class="g" style="font-size:110px">min</span></div>
+<div style="margin-top:70px;display:flex;gap:24px;${up(t,1.2)}">
+${['21–10','21–12'].map((s,i)=>`<div style="flex:1;background:#16223A;border-radius:16px;padding:30px 34px"><div class="mono" style="font-size:24px;color:#9AA6B8">GAME ${i+1}</div><div class="g" style="font-size:96px;line-height:1.05;margin-top:8px">${s}</div></div>`).join('')}</div>
+<div class="mono" style="margin-top:40px;font-size:24px;color:#9AA6B8;${up(t,1.6)}">HANGZHOU · 9 DEC 2026 · VS KUNLAVUT VITIDSARN</div>
+</div>`]);
+// 1 RANK GAP 4s
+S.push([4,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">THE UNDERDOG</div>
+<div class="g" style="font-size:100px;line-height:1.04;margin-top:24px;${up(t,.1)}">Ranked 10 places lower, and it wasn't close</div>
+<div style="margin-top:90px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #26344D;border-bottom:1px solid #26344D">
+<div style="padding:48px 24px 48px 0;border-right:1px solid #26344D;${up(t,.6)}"><div class="mono" style="font-size:26px;color:#4FD1C5">LAKSHYA SEN</div><div class="g" style="font-size:180px;line-height:1.05">#11</div><div style="font-size:36px;color:#B7C0CE">in the world</div></div>
+<div style="padding:48px 0 48px 40px;${up(t,1.1)}"><div class="mono" style="font-size:26px;color:#F28C6B">KUNLAVUT</div><div class="g" style="font-size:180px;line-height:1.05;color:#5A6880">#1</div><div style="font-size:36px;color:#B7C0CE">in the world</div></div></div>
+<div class="mono" style="margin-top:44px;font-size:24px;color:#9AA6B8;${up(t,1.8)}">BWF RANKINGS VIA UDAYAVANI, 10 DEC</div></div>`]);
+// 2 POINTS 4s
+const bar=(t,a,name,c,pts,amber)=>`<div style="${up(t,a)}"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="mono" style="font-size:28px;color:${c}">${name}</span><span class="g" style="font-size:140px;line-height:1;${amber?'color:#F5B642':''}">${Math.round(pts*F(t,a,1.1))}</span></div>
+<div style="margin-top:14px;height:72px;background:#16223A;border-radius:10px"><div style="height:72px;width:${pts/42*W*F(t,a,1.1)}px;background:${amber?'#F5B642':c};border-radius:10px"></div></div></div>`;
+S.push([4,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">POINTS WON</div>
+<div class="g" style="font-size:100px;line-height:1.04;margin-top:24px;${up(t,.1)}">The world No. 1 won just 22 points</div>
+<div style="margin-top:90px;display:flex;flex-direction:column;gap:64px">
+${bar(t,.5,'LAKSHYA SEN','#4FD1C5',42,false)}
+${bar(t,.9,'KUNLAVUT','#5A6880',22,true)}
+</div>
+<div class="mono" style="margin-top:44px;font-size:24px;color:#9AA6B8;${up(t,1.8)}">21+21 VS 10+12 · INDIA SPORTS HUB</div></div>`]);
+// 3 HEAD TO HEAD 4.5s — 14 meetings: 8 Kunlavut, 5 Sen before, 1 new (amber)
+const dots=[...Array(8).fill('K'),...Array(5).fill('L'),'N'];
+S.push([4.5,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">HEAD TO HEAD</div>
+<div class="g" style="font-size:100px;line-height:1.04;margin-top:24px;${up(t,.1)}">His first win over him since 2023</div>
+<div style="margin-top:80px;display:grid;grid-template-columns:repeat(7,1fr);gap:20px">${dots.map((r,i)=>{const a=.5+i*.1+(r==='N'?.4:0);const bg={K:'#5A6880',L:'#4FD1C5',N:'#F5B642'}[r];
+return `<div style="opacity:${F(t,a,.25)};transform:scale(${.7+.3*F(t,a,.3)});aspect-ratio:1;border-radius:50%;background:${bg}"></div>`}).join('')}</div>
+<div style="margin-top:44px;display:flex;justify-content:space-between;font-size:36px;${up(t,2.2)}"><span><span style="color:#4FD1C5;font-weight:600">Sen 6</span> <span style="color:#B7C0CE">(incl. Wednesday)</span></span><span style="color:#B7C0CE">Kunlavut 8</span></div>
+<div style="font-size:36px;color:#B7C0CE;margin-top:20px;${up(t,2.5)}">Last win before this: Canada Open 2023</div>
+<div class="mono" style="margin-top:36px;font-size:24px;color:#9AA6B8;${up(t,2.7)}">UDAYAVANI · INDIA SPORTS HUB</div></div>`]);
+// 4 TWIST amber 4.5s
+const step=(t,a,d,w,c)=>`<div style="display:flex;gap:30px;align-items:center;padding:30px 0;border-top:3px solid #0E1726;${up(t,a)}"><span class="mono" style="font-size:28px;width:230px;flex-shrink:0">${d}</span><span class="g" style="font-size:60px;line-height:1.05">${w}<br><span style="font-weight:500;font-size:36px">${c}</span></span></div>`;
+S.push([4.5,t=>`<div style="position:absolute;inset:0;background:#F5B642;color:#0E1726">${hdr(1)}<div class="stage">
+<div class="mono" style="font-size:28px;${up(t,0)}">WHAT'S NEXT</div>
+<div class="g" style="font-size:100px;line-height:1.02;margin-top:24px;${up(t,.1)}">Next: the world No. 3, who leads him <span style="white-space:nowrap">6–3</span></div>
+<div style="margin-top:60px">${step(t,.7,'THU 10 DEC','vs Anders Antonsen','5:00 PM IST · group match 2')}${step(t,1.1,'GROUP B','Top 2 of 4 go through','to the semi-finals')}${step(t,1.5,'SUN 13 DEC','The final','in Hangzhou')}</div>
+<div class="mono" style="margin-top:30px;font-size:24px;${up(t,2)}">SPORTSCAPE · NEWSX · PARTICLE</div></div></div>`]);
+// 5 OUTRO 3.5s
+S.push([3.5,t=>`${hdr()}<div class="stage">
+<div class="g" style="font-size:116px;line-height:1.03;margin-top:80px;${up(t,0)}">Semis, final, or <span style="color:#F5B642">champion</span>?</div>
+<div style="font-size:50px;color:#B7C0CE;margin-top:60px;${up(t,.5)}">Call how far Lakshya goes in the comments.</div>
+<div class="mono" style="margin-top:120px;font-size:34px;color:#F5B642;${up(t,1)}">@THESPORTSLEDGER_OFFICIAL</div></div>`]);
+window.DUR=S.map(s=>s[0]);
+window.draw=(i,t)=>{const [d,f]=S[i];document.getElementById('v').innerHTML=f(t);const fi=i===0?1-F(t,d-.25,.25):Math.min(F(t,0,.25),1-F(t,d-.25,.25));document.getElementById('v').style.opacity=fi+'';};
+</script></body></html>
