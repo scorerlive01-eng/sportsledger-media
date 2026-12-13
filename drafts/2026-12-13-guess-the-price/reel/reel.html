@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0E1726}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0E1726;color:#F3F0E8;font-family:Inter,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.035em}
+.top{position:absolute;left:88px;right:88px;top:240px;display:flex;justify-content:space-between;font-size:26px;color:#9AA6B8;padding-bottom:24px;border-bottom:1px solid #26344D}
+.stage{position:absolute;left:88px;right:88px;top:350px}
+.card{display:flex;align-items:center;gap:40px;background:#16223A;border-radius:26px;padding:30px 36px}
+.ph{width:196px;height:196px;border-radius:20px;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:84px;letter-spacing:-.02em}
+.pill{flex:1;height:112px;border-radius:56px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;letter-spacing:.12em;font-size:38px;font-weight:500}
+</style></head><body><div id="v"></div>
+<script>
+const E=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const F=(t,a,d=.4)=>E((t-a)/d);
+const up=(t,a)=>`opacity:${F(t,a)};transform:translateY(${(1-F(t,a))*40}px)`;
+const S=[];
+const hdr=(r,bg)=>`<div class="top mono" style="${bg?'color:#0E1726;border-color:#0E1726':''}"><span>THE SPORTS LEDGER</span><span>${r}</span></div>`;
+// players: name, initials, auction label, team, team colour, initials colour, price (Rs cr), display override
+const P={
+ dhoni:['MS Dhoni','MD','IPL 2008 AUCTION','CSK','#F2C21B','#0E1726',6,'$1.5M','≈ ₹6 crore'],
+ yuvi:['Yuvraj Singh','YS','IPL 2015 AUCTION','DELHI DAREDEVILS','#1F4AA8','#F3F0E8',16],
+ stokes:['Ben Stokes','BS','IPL 2017 AUCTION','RPS','#6B2C91','#F3F0E8',14.5],
+ starc:['Mitchell Starc','MS','IPL 2024 AUCTION','KKR','#4A2C7A','#F3F0E8',24.75],
+ iyer:['Shreyas Iyer','SI','IPL 2025 AUCTION','PUNJAB KINGS','#D71920','#F3F0E8',26.75],
+ green:['Cameron Green','CG','IPL 2026 AUCTION','KKR','#4A2C7A','#F3F0E8',25.20],
+};
+const fmt=v=>'₹'+(Math.round(v*100)/100).toFixed(v%1?2:0).replace(/\.?0+$/,m=>m.includes('.')&&v%1===0?'':m);
+const price=v=>'₹'+(Math.abs(v-Math.round(v))<1e-9?Math.round(v):v.toFixed(2));
+const card=(p,priceHtml,sub,op)=>`<div class="card" style="${op}">
+<div class="ph" style="background:${p[4]};color:${p[5]}">${p[1]}</div>
+<div style="flex:1;min-width:0">
+<div class="g" style="font-size:68px;line-height:1">${p[0]}</div>
+<div class="mono" style="font-size:22px;color:#9AA6B8;margin-top:14px">${p[2]} · ${p[3]}</div>
+<div style="display:flex;align-items:baseline;gap:16px;margin-top:16px">${priceHtml}${sub?`<span style="font-size:36px;color:#B7C0CE">${sub}</span>`:''}</div>
+</div></div>`;
+const knownPrice=p=>p[7]?`<span class="g" style="font-size:110px;line-height:1">${p[7]}</span>`:`<span class="g" style="font-size:110px;line-height:1">${price(p[6])}</span>`;
+// round scene: a=known, b=guess, ans 'H'|'L', d duration, rv reveal time, fact, src, label
+const round=(n,a,b,ans,d,rv,fact,src,first)=>[d,t=>{
+ const A=P[a],B=P[b],ap=first?1:F(t,0,.3),bp=first?F(t,0,.15):F(t,.15,.3);
+ const rf=F(t,rv,.5);
+ const q=t<rv;
+ const pulse=1+.06*Math.sin(t*9);
+ const bPrice=q?`<span class="g" style="font-size:110px;line-height:1;color:#F5B642;display:inline-block;transform:scale(${pulse});transform-origin:left center">₹ ?</span>`
+   :`<span class="g" style="font-size:110px;line-height:1;color:#F5B642">${price(B[6]*rf)}</span>`;
+ const bSub=q?'':'crore';
+ const pill=(k,txt)=>{const hit=!q&&k===ans,miss=!q&&k!==ans;
+  return `<div class="pill" style="background:${hit?'#F5B642':'#16223A'};color:${hit?'#0E1726':'#F3F0E8'};border:3px solid ${hit?'#F5B642':'#26344D'};opacity:${miss?1-.7*F(t,rv+.3,.3):1}">${txt}</div>`};
+ return `${hdr('HIGHER OR LOWER · '+n+' / 5')}<div class="stage">
+<div class="g" style="font-size:116px;line-height:1">Higher or lower<span style="color:#F5B642">?</span></div>
+<div class="mono" style="font-size:26px;color:#9AA6B8;margin-top:22px">GUESS THE AUCTION PRICE</div>
+<div style="margin-top:44px">${card(A,knownPrice(A),A[8]||'crore','opacity:'+ap)}</div>
+<div style="margin-top:28px">${card(B,bPrice,bSub,`opacity:${bp};outline:3px solid ${q?'#F5B642':'transparent'};outline-offset:-3px`)}</div>
+<div style="display:flex;gap:24px;margin-top:40px;opacity:${bp}"><div style="flex:1;display:flex">${pill('H','▲ HIGHER')}</div><div style="flex:1;display:flex">${pill('L','▼ LOWER')}</div></div>
+<div style="font-size:42px;line-height:1.3;color:#F3F0E8;margin-top:30px;${up(t,rv+.6)}">${fact}</div>
+<div class="mono" style="font-size:22px;color:#9AA6B8;margin-top:16px;${up(t,rv+.6)}">${src}</div>
+</div>`}];
+S.push(round(1,'dhoni','yuvi','H',4.2,2.3,'Yuvraj\'s ₹16 cr stayed the top auction price for 6 years.','SOURCE: OUTLOOK INDIA',true));
+S.push(round(2,'yuvi','stokes','L',3.1,1.3,'Even the 2017 top buy came in under Yuvraj.','SOURCE: OUTLOOK INDIA'));
+S.push(round(3,'stokes','starc','H',3.3,1.4,'Pat Cummins went for ₹20.50 cr at the same auction.','SOURCES: OUTLOOK INDIA · WISDEN'));
+S.push(round(4,'starc','iyer','H',3.9,1.4,'A record for about 20 minutes. Then LSG paid <span style="color:#F5B642;white-space:nowrap">₹27 cr</span> for Rishabh Pant.','SOURCE: WISDEN'));
+S.push(round(5,'iyer','green','L',3.1,1.3,'The most ever bid for an overseas player.','SOURCES: ESPNCRICINFO · OUTLOOK INDIA'));
+// TWIST amber
+S.push([4.0,t=>`<div style="position:absolute;inset:0;background:#F5B642;color:#0E1726">${hdr('THE TWIST',1)}<div class="stage">
+<div class="mono" style="font-size:28px;${up(t,0)}">CAMERON GREEN · ₹25.20 CR BID</div>
+<div class="g" style="font-size:100px;line-height:1.02;margin-top:24px;${up(t,.1)}">But Green only takes home</div>
+<div class="g" style="font-size:250px;line-height:1;margin-top:40px">₹${Math.round(18*F(t,.4,1))} cr</div>
+<div style="margin-top:50px;height:56px;display:flex;border:3px solid #0E1726;border-radius:10px;overflow:hidden;${up(t,.6)}">
+<div style="height:56px;width:${18/25.2*898*F(t,.7,.9)}px;background:#0E1726"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px;font-size:30px;font-weight:600;${up(t,.9)}"><span>₹18 cr to Green</span><span>₹7.20 cr to BCCI</span></div>
+<div style="font-size:40px;font-weight:500;line-height:1.3;margin-top:50px;${up(t,1.3)}">An overseas buy's pay is capped at ₹18 cr. The rest goes to the BCCI's player welfare fund. KKR's purse still paid it all.</div>
+<div class="mono" style="margin-top:36px;font-size:22px;${up(t,1.6)}">SOURCES: BUSINESS TODAY · ESPNCRICINFO</div></div></div>`]);
+// OUTRO
+S.push([3.2,t=>`${hdr('IPL AUCTION · WED 16 DEC')}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;margin-top:60px;${up(t,0)}">YOUR CALL</div>
+<div class="g" style="font-size:112px;line-height:1.03;margin-top:24px;${up(t,.1)}">Will anyone beat <span style="color:#F5B642;white-space:nowrap">₹27 crore</span> on Wednesday?</div>
+<div style="font-size:48px;color:#B7C0CE;margin-top:60px;line-height:1.3;${up(t,.5)}">Comment the top buy and the price. Closest guess gets a shout-out.</div>
+<div class="mono" style="margin-top:100px;font-size:34px;color:#F5B642;${up(t,1)}">@THESPORTSLEDGER_OFFICIAL</div></div>`]);
+window.DUR=S.map(s=>s[0]);
+window.draw=(i,t)=>{const [d,f]=S[i];document.getElementById('v').innerHTML=f(t);const fi=i===0?1-F(t,d-.25,.25):Math.min(F(t,0,.25),1-F(t,d-.25,.25));document.getElementById('v').style.opacity=fi+'';};
+</script></body></html>
