@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0E1726}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0E1726;color:#F3F0E8;font-family:Inter,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.035em}
+.top{position:absolute;left:88px;right:88px;top:240px;display:flex;justify-content:space-between;font-size:26px;color:#9AA6B8;padding-bottom:24px;border-bottom:1px solid #26344D}
+.stage{position:absolute;left:88px;right:88px;top:370px}
+</style></head><body><div id="v"></div>
+<script>
+// ===== DATA (16 Dec 2026, IPL 2027 auction, Goa) =====
+const BUYS=[['Pathirana','MI',28],['Sonny Baker','DC',24],['Siddharth Joon','LSG',19.75],['B. Yeswanth','SRH',15.25],['Ben Stokes','KKR',14],['Uday Saharan','LSG',6.40],['Nehal Wadhera','KKR',6.00]];
+const BUYS_SRC='BUSINESS STANDARD · CRICKETWINNER · MYKHEL · IANS';
+// spend per team, Rs cr (sum of buys), [team, spend, players]
+const SPEND=window.SPEND||[['LSG',30.45,4],['DC',26.00,3],['MI',28.00,1],['SRH',27.55,6],['KKR',20.30,3],['PBKS',9.85,4],['CSK',9.10,5],['GT',3.20,1],['RR',2.60,1],['RCB',2.20,3]];
+const SPEND_TOTAL=window.SPEND_TOTAL||'159';
+const SPEND_HEAD=window.SPEND_HEAD||'LSG spent the most, ₹30.45 crore';
+const SPEND_SRC=window.SPEND_SRC||'BUSINESS STANDARD SOLD LIST';
+// =====
+const E=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const F=(t,a,d=.4)=>E((t-a)/d);
+const up=(t,a)=>`opacity:${F(t,a)};transform:translateY(${(1-F(t,a))*40}px)`;
+const S=[];
+const hdr=(bg)=>`<div class="top mono" style="${bg?'color:#0E1726;border-color:#0E1726':''}"><span>THE SPORTS LEDGER</span><span>IPL AUCTION · 16 DEC</span></div>`;
+const cr=v=>v%1===0?v.toFixed(0):v.toFixed(2);
+// 0 HOOK 3.5s
+S.push([3.5,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642">NEW IPL AUCTION RECORD</div>
+<div class="g" style="font-size:300px;line-height:.95;margin-top:40px;color:#F5B642">₹${Math.round(28*F(t,0,1.1))}</div>
+<div class="g" style="font-size:104px;line-height:1;margin-top:6px">crore</div>
+<div style="margin-top:80px;padding-top:44px;border-top:1px solid #26344D;${up(t,1.0)}">
+<div class="g" style="font-size:88px;line-height:1.04">Matheesha Pathirana to <span style="color:#4FD1C5">MI</span>.</div>
+<div style="font-size:44px;color:#B7C0CE;margin-top:28px;${up(t,1.5)}">Rishabh Pant's ₹27 cr record is gone.</div></div>
+</div>`]);
+// 1 TOP BUYS 5s
+const BMAX=520;
+S.push([5,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">TOP BUYS, ₹ CRORE</div>
+<div class="g" style="font-size:84px;line-height:1.04;margin-top:20px;${up(t,.1)}">Five players went for ₹14 crore or more</div>
+<div style="margin-top:56px;display:flex;flex-direction:column;gap:26px">${BUYS.map(([n,tm,v],i)=>{const a=.4+i*.12;const c=i===0?'#F5B642':'#5A6880';
+return `<div style="opacity:${F(t,a,.3)}"><div style="display:flex;justify-content:space-between;font-size:32px;font-weight:600;color:${i===0?'#F3F0E8':'#B7C0CE'}"><span>${n}</span><span class="mono" style="font-size:24px;color:#9AA6B8">${tm}</span></div>
+<div style="display:flex;align-items:center;margin-top:10px"><div style="width:${v/28*BMAX*F(t,a,.8)}px;height:40px;border-radius:8px;background:${c}"></div><span class="g" style="font-size:38px;margin-left:18px;color:${i===0?'#F5B642':'#F3F0E8'}">₹${cr(v)}</span></div></div>`}).join('')}</div>
+<div class="mono" style="margin-top:36px;font-size:22px;color:#9AA6B8;${up(t,1.6)}">${BUYS_SRC}</div></div>`]);
+// 2 UNCAPPED 4s
+S.push([4,t=>`${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">UNCAPPED RECORD</div>
+<div class="g" style="font-size:84px;line-height:1.04;margin-top:20px;${up(t,.1)}">₹19.75 crore for a player yet to debut for Delhi</div>
+<div style="display:flex;align-items:baseline;gap:24px;margin-top:70px"><span class="g" style="font-size:200px;line-height:1;color:#4FD1C5">${Math.round(66*F(t,.3,1.1))}×</span><span style="font-size:40px;color:#B7C0CE;${up(t,.6)}">his ₹30 lakh<br>base price</span></div>
+<div style="margin-top:50px;background:#16223A;border-radius:20px;padding:30px 36px;font-size:40px;font-weight:500;line-height:1.3;${up(t,1.2)}">Siddharth Joon, 20, LSG. Delhi Premier League 2026: 34 sixes, strike rate 204</div>
+<div class="mono" style="margin-top:36px;font-size:22px;color:#9AA6B8;${up(t,1.6)}">ONEINDIA · IANS</div></div>`]);
+// 3 SPEND PER TEAM 5s
+S.push([5,t=>{const mx=Math.max(...SPEND.map(s=>s[1]));const srt=[...SPEND].sort((a,b)=>b[1]-a[1]);return `${hdr()}<div class="stage">
+<div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">SPENT TODAY, ₹ CRORE</div>
+<div class="g" style="font-size:84px;line-height:1.04;margin-top:20px;${up(t,.1)}">${SPEND_HEAD}</div>
+<div style="margin-top:50px;display:flex;flex-direction:column;gap:18px">${srt.map(([n,v,p],i)=>{const a=.4+i*.07;const c=i===0?'#F5B642':'#5A6880';
+return `<div style="display:flex;align-items:center;height:60px;opacity:${F(t,a,.3)}"><span class="mono" style="width:120px;font-size:28px;color:${i===0?'#F3F0E8':'#B7C0CE'}">${n}</span><div style="width:${Math.max(v/mx*420*F(t,a,.8),4)}px;height:48px;border-radius:8px;background:${c}"></div><span class="g" style="font-size:38px;margin-left:18px;color:${i===0?'#F5B642':'#F3F0E8'}">₹${cr(v)}</span><span class="mono" style="margin-left:auto;font-size:24px;color:#9AA6B8">${p} PL</span></div>`}).join('')}</div>
+<div class="mono" style="margin-top:30px;font-size:22px;color:#9AA6B8;${up(t,1.6)}">${SPEND_SRC}</div></div>`}]);
+// 4 TWIST amber 4s
+S.push([4,t=>`<div style="position:absolute;inset:0;background:#F5B642;color:#0E1726">${hdr(1)}<div class="stage">
+<div class="mono" style="font-size:28px;${up(t,0)}">THE TWIST</div>
+<div class="g" style="font-size:96px;line-height:1.02;margin-top:20px;${up(t,.1)}">MI pay ₹28 crore. Pathirana gets ₹18 crore.</div>
+<div style="margin-top:80px;height:80px;display:flex;border:3px solid #0E1726;border-radius:10px;overflow:hidden;${up(t,.5)}">
+<div style="width:${18/28*100*F(t,.7,.9)}%;background:#0E1726"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:20px;font-size:36px;font-weight:600;${up(t,1.2)}"><span>₹18 cr to him</span><span>₹10 cr to welfare fund</span></div>
+<div style="font-size:40px;font-weight:500;margin-top:56px;line-height:1.3;${up(t,1.6)}">An overseas player's mini-auction fee is capped at ₹18 crore.</div>
+<div class="mono" style="margin-top:36px;font-size:22px;${up(t,1.9)}">KHELNOW · THE CRICKET NEWS / ESPNCRICINFO</div></div></div>`]);
+// 5 OUTRO 3s
+S.push([3,t=>`${hdr()}<div class="stage">
+<div class="g" style="font-size:116px;line-height:1.03;margin-top:80px;${up(t,0)}">₹28 crore for Pathirana: <span style="color:#F5B642">steal or splurge?</span></div>
+<div style="font-size:50px;color:#B7C0CE;margin-top:60px;${up(t,.4)}">Pick a side in the comments.</div>
+<div class="mono" style="margin-top:120px;font-size:34px;color:#F5B642;${up(t,.8)}">@THESPORTSLEDGER_OFFICIAL</div></div>`]);
+window.DUR=S.map(s=>s[0]);
+window.draw=(i,t)=>{const [d,f]=S[i];document.getElementById('v').innerHTML=f(t);const fi=i===0?1-F(t,d-.25,.25):Math.min(F(t,0,.25),1-F(t,d-.25,.25));document.getElementById('v').style.opacity=fi+'';};
+</script></body></html>
