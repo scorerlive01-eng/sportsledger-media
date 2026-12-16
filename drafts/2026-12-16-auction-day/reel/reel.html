@@ -8,13 +8,12 @@ body{margin:0;background:#0E1726}
 </style></head><body><div id="v"></div>
 <script>
 // ===== DATA (16 Dec 2026, IPL 2027 auction, Goa) =====
-const BUYS=[['Pathirana','MI',28],['Sonny Baker','DC',24],['Siddharth Joon','LSG',19.75],['B. Yeswanth','SRH',15.25],['Ben Stokes','KKR',14],['Uday Saharan','LSG',6.40],['Nehal Wadhera','KKR',6.00]];
-const BUYS_SRC='BUSINESS STANDARD · CRICKETWINNER · MYKHEL · IANS';
+const BUYS=[['Pathirana','MI',28],['Sonny Baker','DC',24],['Siddharth Joon','LSG',19.75],['B. Yeswanth','SRH',15.25],['Nahid Rana','RR',15],['Ben Stokes','KKR',14],['Dan Lawrence','KKR',9]];
+const BUYS_SRC='IPLT20.COM · SPORTSDUNIA · CRICKETWINNER · MYKHEL';
 // spend per team, Rs cr (sum of buys), [team, spend, players]
-const SPEND=window.SPEND||[['LSG',30.45,4],['DC',26.00,3],['MI',28.00,1],['SRH',27.55,6],['KKR',20.30,3],['PBKS',9.85,4],['CSK',9.10,5],['GT',3.20,1],['RR',2.60,1],['RCB',2.20,3]];
-const SPEND_TOTAL=window.SPEND_TOTAL||'159';
-const SPEND_HEAD=window.SPEND_HEAD||'LSG spent the most, ₹30.45 crore';
-const SPEND_SRC=window.SPEND_SRC||'BUSINESS STANDARD SOLD LIST';
+const SPEND=[['DC',36.2,7],['LSG',32.45,5],['KKR',30.65,7],['SRH',29.55,7],['MI',29.2,5],['RR',17.6,2],['CSK',14.7,7],['PBKS',9.85,4],['RCB',4.5,5],['GT',3.5,2]];
+const SPEND_HEAD='DC spent the most: ₹36.20 crore';
+const SPEND_SRC='SPORTSDUNIA TEAM TABLE · AS OF 6:21 PM IST';
 // =====
 const E=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
 const F=(t,a,d=.4)=>E((t-a)/d);
@@ -35,7 +34,7 @@ S.push([3.5,t=>`${hdr()}<div class="stage">
 const BMAX=520;
 S.push([5,t=>`${hdr()}<div class="stage">
 <div class="mono" style="font-size:28px;color:#F5B642;${up(t,0)}">TOP BUYS, ₹ CRORE</div>
-<div class="g" style="font-size:84px;line-height:1.04;margin-top:20px;${up(t,.1)}">Five players went for ₹14 crore or more</div>
+<div class="g" style="font-size:84px;line-height:1.04;margin-top:20px;${up(t,.1)}">Six players went for ₹14 crore or more</div>
 <div style="margin-top:56px;display:flex;flex-direction:column;gap:26px">${BUYS.map(([n,tm,v],i)=>{const a=.4+i*.12;const c=i===0?'#F5B642':'#5A6880';
 return `<div style="opacity:${F(t,a,.3)}"><div style="display:flex;justify-content:space-between;font-size:32px;font-weight:600;color:${i===0?'#F3F0E8':'#B7C0CE'}"><span>${n}</span><span class="mono" style="font-size:24px;color:#9AA6B8">${tm}</span></div>
 <div style="display:flex;align-items:center;margin-top:10px"><div style="width:${v/28*BMAX*F(t,a,.8)}px;height:40px;border-radius:8px;background:${c}"></div><span class="g" style="font-size:38px;margin-left:18px;color:${i===0?'#F5B642':'#F3F0E8'}">₹${cr(v)}</span></div></div>`}).join('')}</div>
@@ -54,15 +53,16 @@ S.push([5,t=>{const mx=Math.max(...SPEND.map(s=>s[1]));const srt=[...SPEND].sort
 <div style="margin-top:50px;display:flex;flex-direction:column;gap:18px">${srt.map(([n,v,p],i)=>{const a=.4+i*.07;const c=i===0?'#F5B642':'#5A6880';
 return `<div style="display:flex;align-items:center;height:60px;opacity:${F(t,a,.3)}"><span class="mono" style="width:120px;font-size:28px;color:${i===0?'#F3F0E8':'#B7C0CE'}">${n}</span><div style="width:${Math.max(v/mx*420*F(t,a,.8),4)}px;height:48px;border-radius:8px;background:${c}"></div><span class="g" style="font-size:38px;margin-left:18px;color:${i===0?'#F5B642':'#F3F0E8'}">₹${cr(v)}</span><span class="mono" style="margin-left:auto;font-size:24px;color:#9AA6B8">${p} PL</span></div>`}).join('')}</div>
 <div class="mono" style="margin-top:30px;font-size:22px;color:#9AA6B8;${up(t,1.6)}">${SPEND_SRC}</div></div>`}]);
-// 4 TWIST amber 4s
-S.push([4,t=>`<div style="position:absolute;inset:0;background:#F5B642;color:#0E1726">${hdr(1)}<div class="stage">
+// 4 TWIST amber 4.5s
+const TW=[['Pathirana · MI',28],['Sonny Baker · DC',24]];
+S.push([4.5,t=>`<div style="position:absolute;inset:0;background:#F5B642;color:#0E1726">${hdr(1)}<div class="stage">
 <div class="mono" style="font-size:28px;${up(t,0)}">THE TWIST</div>
-<div class="g" style="font-size:96px;line-height:1.02;margin-top:20px;${up(t,.1)}">MI pay ₹28 crore. Pathirana gets ₹18 crore.</div>
-<div style="margin-top:80px;height:80px;display:flex;border:3px solid #0E1726;border-radius:10px;overflow:hidden;${up(t,.5)}">
-<div style="width:${18/28*100*F(t,.7,.9)}%;background:#0E1726"></div></div>
-<div style="display:flex;justify-content:space-between;margin-top:20px;font-size:36px;font-weight:600;${up(t,1.2)}"><span>₹18 cr to him</span><span>₹10 cr to welfare fund</span></div>
-<div style="font-size:40px;font-weight:500;margin-top:56px;line-height:1.3;${up(t,1.6)}">An overseas player's mini-auction fee is capped at ₹18 crore.</div>
-<div class="mono" style="margin-top:36px;font-size:22px;${up(t,1.9)}">KHELNOW · THE CRICKET NEWS / ESPNCRICINFO</div></div></div>`]);
+<div class="g" style="font-size:92px;line-height:1.02;margin-top:20px;${up(t,.1)}">Two quicks cost ₹52 crore. They take home ₹36 crore.</div>
+<div style="margin-top:70px;display:flex;flex-direction:column;gap:44px">${TW.map(([n,v],i)=>`<div style="${up(t,.5+i*.2)}"><div style="font-size:36px;font-weight:600">${n}: ₹${v} cr bid</div>
+<div style="margin-top:14px;height:64px;width:${v/28*100}%;display:flex;border:3px solid #0E1726;border-radius:10px;overflow:hidden;box-sizing:border-box"><div style="width:${18/v*100*F(t,.7+i*.2,.9)}%;background:#0E1726"></div></div>
+<div style="display:flex;justify-content:space-between;width:${v/28*100}%;margin-top:12px;font-size:30px;font-weight:600"><span>₹18 cr to him</span><span>₹${v-18} cr</span></div></div>`).join('')}</div>
+<div style="font-size:38px;font-weight:500;margin-top:50px;line-height:1.3;${up(t,1.6)}">Overseas mini-auction pay is capped at ₹18 cr. The rest goes to the BCCI welfare fund.</div>
+<div class="mono" style="margin-top:30px;font-size:22px;${up(t,1.9)}">KHELNOW · INDIA.COM</div></div></div>`]);
 // 5 OUTRO 3s
 S.push([3,t=>`${hdr()}<div class="stage">
 <div class="g" style="font-size:116px;line-height:1.03;margin-top:80px;${up(t,0)}">₹28 crore for Pathirana: <span style="color:#F5B642">steal or splurge?</span></div>
