@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+body{margin:0}
+.card{position:relative;width:1080px;height:1350px;box-sizing:border-box;padding:88px;background:#0E1726;color:#F3F0E8;font-family:Inter,sans-serif;display:flex;flex-direction:column;justify-content:space-between}
+.m{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.12em;color:#9AA6B8;white-space:nowrap}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.03em}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.teams{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #26344D;border-bottom:1px solid #26344D}
+.team{padding:28px 0 30px;min-width:0}
+.team+.team{padding-left:36px;border-left:1px solid #26344D}
+.team:first-child{padding-right:36px}
+.perf{display:flex;justify-content:space-between;gap:16px;font-size:28px;line-height:1.5;color:#B7C0CE;white-space:nowrap}
+.perf b{color:#F3F0E8;font-weight:600}
+</style></head><body>
+<!-- MATCH RESULT CARD (limited-overs cricket). PLACEHOLDER CONTENT: replace everything in MATCH below.
+     Edit only MATCH. The headline margin, bar heights and biggest-over labels are computed.
+     The card prints a coral DATA ERROR line if the over-by-over runs or wickets don't add up to the
+     innings total: fix the data, never hide the line. Set sample:false only once every figure is real. -->
+<div class="card">
+  <div class="row" style="padding-bottom:24px;border-bottom:1px solid #26344D"><span class="m">THE SPORTS LEDGER</span><span class="m" id="tag"></span></div>
+  <div>
+    <div class="m" id="kicker" style="color:#F5B642;margin-bottom:18px"></div>
+    <div class="g fit" id="headline" style="font-size:104px;line-height:.98"></div>
+    <div id="series" style="font-size:32px;font-weight:500;color:#B7C0CE;margin-top:22px"></div>
+  </div>
+  <div class="teams" id="teams"></div>
+  <div>
+    <div class="row" style="margin-bottom:18px"><span class="m">RUNS IN EACH OVER</span><span class="m"><i style="display:inline-block;width:12px;height:12px;border-radius:6px;background:#F3F0E8;margin-right:12px"></i>WICKET</span></div>
+    <svg id="chart" width="904" height="330" role="img" style="display:block"></svg>
+  </div>
+  <div class="row"><span class="m" style="letter-spacing:0">@thesportsledger_official</span><span class="m" id="source" style="letter-spacing:0"></span></div>
+</div>
+<script>
+const MATCH = {
+  sample: true,                        // true prints SAMPLE NUMBERS in the header
+  title: "3RD T20I · PUNE · 27 DEC",
+  slide: "RESULT",                     // or "01 / 02" when posted with the number card
+  series: "India take the series 3-0", // finding in one line, or "" to leave out
+  ballsPerInnings: 120,                // 300 for an ODI; the reduced figure after rain
+  headline: null,                      // null = computed. For ties, super overs, DLS or no result: ["Match tied,", "India win super over"]
+  source: "Data: Sportmonks",
+  innings: [                           // batting order: first innings first
+    { team: "India", runs: 186, wickets: 6, overs: "20",
+      batter: ["Batter name", "68 (41)"], bowler: ["Bowler name", "3/24"],   // this team's best batter and bowler
+      overRuns:    [6,9,4,12,8,11,7,5,10,6,9,13,8,4,11,7,16,12,19,9],
+      overWickets: [0,1,0,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,1,1] },
+    { team: "Sri Lanka", runs: 168, wickets: 8, overs: "20",
+      batter: ["Batter name", "54 (38)"], bowler: ["Bowler name", "2/31"],
+      overRuns:    [8,5,11,3,9,14,6,7,4,10,8,12,5,9,13,6,11,7,8,12],
+      overWickets: [0,1,0,1,0,0,1,0,1,0,0,0,1,0,0,1,0,1,1,0] },
+  ],
+};
+const $ = id => document.getElementById(id), COL = ["#4FD1C5", "#F28C6B"], [A, B] = MATCH.innings;
+const sum = a => a.reduce((x, y) => x + y, 0), pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+// headline: batting first and defending = runs; chasing = wickets
+let head = MATCH.headline;
+if (!head) head = A.runs > B.runs ? [`${A.team} win`, `by ${pl(A.runs - B.runs, "run")}`]
+  : B.runs > A.runs ? [`${B.team} win`, `by ${pl(10 - B.wickets, "wicket")}`] : ["Match tied", `at ${A.runs}`];
+$("headline").innerHTML = `<span>${head[0]}</span><br><span style="color:#F5B642">${head[1]}</span>`;
+$("kicker").textContent = MATCH.title; $("series").textContent = MATCH.series; $("source").textContent = MATCH.source;
+$("tag").textContent = MATCH.sample ? "SAMPLE NUMBERS" : MATCH.slide;
+if (MATCH.sample) $("tag").style.cssText = "color:#0E1726;background:#F28C6B;padding:2px 12px;border-radius:6px";
+
+$("teams").innerHTML = MATCH.innings.map((t, i) => `<div class="team">
+  <div class="row"><span class="m" style="color:${COL[i]}">${t.team.toUpperCase()}</span><span class="m">${t.overs} OV</span></div>
+  <div class="g" style="font-size:112px;line-height:1.12;margin-bottom:8px">${t.runs}${t.wickets === 10 ? "" : `<span style="color:#9AA6B8">/${t.wickets}</span>`}</div>
+  ${[t.batter, t.bowler].map(p => `<div class="perf"><span class="fit">${p[0]}</span><b>${p[1]}</b></div>`).join("")}</div>`).join("");
+
+// mirrored bars: first innings above the line, second below, one shared scale from zero
+const W = 904, H = 330, mid = H / 2, axis = 17;
+// keep space above the tallest bar for its wicket dots and its number
+const stack = Math.max(...MATCH.innings.flatMap(t => t.overWickets)), room = mid - axis - 32 - 15 * Math.max(stack, 1);
+const n = Math.max(A.overRuns.length, B.overRuns.length, Math.ceil(MATCH.ballsPerInnings / 6));
+const max = Math.max(...A.overRuns, ...B.overRuns), step = W / n, bw = step * 0.72;
+let s = "";
+for (let o = 0; o < n; o++) if (o === 0 || (o + 1) % (n > 25 ? 10 : 5) === 0)
+  s += `<text x="${o * step + bw / 2}" y="${mid + 8}" text-anchor="middle" fill="#9AA6B8" font-family="JetBrains Mono" font-size="22">${o + 1}</text>`;
+MATCH.innings.forEach((t, i) => {
+  const d = i ? 1 : -1, best = t.overRuns.indexOf(Math.max(...t.overRuns));
+  t.overRuns.forEach((r, o) => {
+    const h = r / max * room, x = o * step, y0 = mid + d * axis, end = y0 + d * h;
+    s += `<rect x="${x}" y="${Math.min(y0, end)}" width="${bw}" height="${h}" rx="${Math.min(4, h / 2)}" fill="${COL[i]}"/>`;
+    const w = t.overWickets[o], r0 = Math.min(6, bw / 4);
+    for (let k = 0; k < w; k++) s += `<circle cx="${x + bw / 2}" cy="${end + d * (13 + k * (r0 * 2 + 3))}" r="${r0}" fill="#F3F0E8"/>`;
+    if (o === best) s += `<text x="${x + bw / 2}" y="${end + d * (w ? 10 + w * 15 : 8) + (i ? 20 : 0)}" text-anchor="middle" fill="${COL[i]}" font-family="Space Grotesk" font-weight="700" font-size="26">${r}</text>`;
+  });
+});
+$("chart").innerHTML = s;
+$("chart").setAttribute("aria-label", MATCH.innings.map(t => `${t.team} runs per over: ${t.overRuns.join(", ")}`).join(". "));
+
+const errs = MATCH.innings.flatMap(t => [
+  sum(t.overRuns) !== t.runs && `${t.team}: overs add to ${sum(t.overRuns)}, total says ${t.runs}`,
+  sum(t.overWickets) !== t.wickets && `${t.team}: ${sum(t.overWickets)} wickets in overs, total says ${t.wickets}`,
+  t.overRuns.length !== t.overWickets.length && `${t.team}: overRuns and overWickets differ in length`]).filter(Boolean);
+if (errs.length) document.querySelector(".card").insertAdjacentHTML("beforeend",
+  `<div style="position:absolute;left:0;right:0;top:0;padding:16px 88px;background:#F28C6B;color:#0E1726;font-size:26px;font-weight:600">DATA ERROR: ${errs.join("; ")}</div>`);
+
+// shrink long team or player names until they fit
+document.fonts.ready.then(() => document.querySelectorAll(".fit").forEach(e => {
+  let z = parseFloat(getComputedStyle(e).fontSize); const box = e.id ? e : e.parentElement;
+  while (box.scrollWidth > box.clientWidth && z > 22) e.style.fontSize = --z + "px";
+}));
+</script>
+</body></html>

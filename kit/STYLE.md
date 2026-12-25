@@ -24,6 +24,13 @@ Global comparisons welcome, Indian base.
   `ranked-bars.html` = top-N horizontal bars, #1 amber; `line-trend.html` = change over time with one
   annotated moment; `waffle-100.html` = 10 × 10 dot grid for "X in 100" shares; `versus.html` = two
   numbers side by side (works as a cover or a data slide).
+  Match templates (content is PLACEHOLDER; edit the MATCH / NUM block, everything else is computed):
+  `match-result.html` = result card with both scores, top performers and runs per over;
+  `match-number.html` = "number of the match" on amber, with a dot grid ("share") or bars ("compare") as proof.
+  Post them as a two-slide carousel (result, then number) or singly. The number may run up to 440 px here.
+  Both print SAMPLE NUMBERS until `sample: false`; set that only when every figure is checked. If the result card
+  shows DATA ERROR, the overs don't add up to the total: fix the data. Sportmonks data is cleared for our own
+  Instagram and YouTube only, so don't cross-post these to Facebook without their OK.
 - Design ideas (cover types, carousel arcs, chart chooser, captions, pre-publish checklist) live in
   `kit/PLAYBOOK.md`. Read it before every draft and run its checklist on the rendered slides.
 - Render with `python3 kit/render.py <out_dir> slide1.html slide2.html …`, then LOOK at every JPEG

@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+body{margin:0}
+.card{position:relative;width:1080px;height:1350px;box-sizing:border-box;padding:88px;background:#F5B642;color:#0E1726;font-family:Inter,sans-serif;display:flex;flex-direction:column;justify-content:space-between}
+.m{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.12em;white-space:nowrap}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+</style></head><body>
+<!-- NUMBER OF THE MATCH. PLACEHOLDER CONTENT: replace everything in NUM below. Edit only NUM.
+     proof.type "share"   = one dot per run/ball, `part` of `whole` filled in (whole up to about 400).
+     proof.type "compare" = 2 to 4 bars from zero, the first one highlighted.
+     Pick one number that explains the result. Set sample:false only once every figure is real. -->
+<div class="card">
+  <div class="row" style="padding-bottom:24px;border-bottom:1px solid #0E172655"><span class="m">THE SPORTS LEDGER</span><span class="m" id="tag"></span></div>
+  <div>
+    <div class="m" id="kicker"></div>
+    <div class="g" id="num" style="display:inline-block;font-size:440px;line-height:.86;letter-spacing:-.06em;margin:26px 0 30px -14px;white-space:nowrap"></div>
+    <div class="g" id="line" style="font-size:60px;line-height:1.06;letter-spacing:-.03em;text-wrap:balance"></div>
+  </div>
+  <div id="proof" role="img"></div>
+  <div class="row"><span class="m" style="letter-spacing:0">@thesportsledger_official</span><span class="m" id="source" style="letter-spacing:0"></span></div>
+</div>
+<script>
+const NUM = {
+  sample: true,                                  // true prints SAMPLE NUMBERS in the header
+  title: "NUMBER OF THE MATCH · IND v SL, PUNE",
+  slide: "3RD T20I",                             // or "02 / 02" when posted after the result card
+  number: "56",                                  // short: "56", "4/12", "₹49 L"
+  line: "runs for India in the last four overs", // reads on from the number, under 12 words
+  proof: { type: "share", part: 56, whole: 186, unit: "run", caption: "56 of India’s 186 runs. One dot is one run." },
+  // proof: { type: "compare", unit: "runs", caption: "Runs in overs 17 to 20", bars: [["India", 56], ["Sri Lanka", 38]] },
+  source: "Data: Sportmonks",
+};
+const $ = id => document.getElementById(id), INK = "#0E1726", P = NUM.proof;
+$("kicker").textContent = NUM.title; $("num").textContent = NUM.number; $("line").textContent = NUM.line; $("source").textContent = NUM.source;
+$("tag").textContent = NUM.sample ? "SAMPLE NUMBERS" : NUM.slide;
+if (NUM.sample) $("tag").style.cssText = "color:#F5B642;background:#0E1726;padding:2px 12px;border-radius:6px";
+
+const cap = `<div style="font-size:30px;font-weight:500;line-height:1.35;margin-top:26px">${P.caption}</div>`;
+if (P.type === "share") {
+  // largest dot grid that fits 904 x 250
+  let cols = 10; while (Math.ceil(P.whole / cols) * (904 / cols) > 250) cols++;
+  const c = 904 / cols; let s = "";
+  for (let i = 0; i < P.whole; i++)
+    s += `<circle cx="${(i % cols + .5) * c}" cy="${(Math.floor(i / cols) + .5) * c}" r="${c * .36}" fill="${INK}" ${i < P.part ? "" : 'fill-opacity=".2"'}/>`;
+  $("proof").innerHTML = `<svg width="904" height="${Math.ceil(P.whole / cols) * c}" style="display:block">${s}</svg>` + cap;
+  $("proof").setAttribute("aria-label", `${P.part} of ${P.whole} ${P.unit}s highlighted`);
+} else {
+  const max = Math.max(...P.bars.map(b => b[1]));
+  $("proof").innerHTML = P.bars.map(([l, v], i) => `<div style="margin-bottom:20px">
+    <div class="row" style="font-size:30px;font-weight:600;margin-bottom:8px"><span>${l}</span><span class="g">${v} ${P.unit}</span></div>
+    <div style="width:${v / max * 100}%;height:40px;border-radius:6px;background:${INK};opacity:${i ? .35 : 1}"></div></div>`).join("") + cap;
+  $("proof").setAttribute("aria-label", P.bars.map(b => b.join(" ")).join(", ") + " " + P.unit);
+}
+document.fonts.ready.then(() => { const e = $("num"); let z = 440; while (e.offsetWidth > 904 && z > 120) e.style.fontSize = (z -= 4) + "px"; });
+</script>
+</body></html>
